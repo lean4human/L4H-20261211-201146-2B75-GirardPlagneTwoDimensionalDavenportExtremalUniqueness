@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-201146-2B75-GirardPlagneTwoDimensionalDavenportExtremalUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge 2$ be an integer, let $B_m=\\{(x,y)\\in\\mathbb{Z}^2\\mid -m\\le x\\le m,\\ -m\\le y\\le m\\}$, and let $q=q(m)$ be the least prime that does not divide $m$. Define $S(m)$ by its terms and multiplicities.\n\n- $q\\cdot(m-1)+m$ copies of $(m,m)$.\n- $2m^2-mq$ copies of $(-m,m-1)$.\n- $2m^2-m$ copies of $(m-q,-m)$.\n\nFor every such $m$, the conjecture asserts that $S(m)$ is a minimal zero-sum sequence of maximum length in $B_m$, and every minimal zero-sum sequence of maximum length in $B_m$ is obtained from $S(m)$ by applying the same square symmetry to all terms and reordering the terms.",
+          "title": "Girard and Plagne’s uniqueness conjecture for longest minimal zero-sum sequences in integer squares",
+          "value": "Classifies the longest minimal zero-sum sequences in two-dimensional integer boxes, giving their vectors and multiplicities up to square symmetry and reordering. This determines the equality cases for the conjectured Davenport constant."
+        },
+        "zh": {
+          "statement": "设 $m\\ge 2$ 为整数，记 $B_m=\\{(x,y)\\in\\mathbb{Z}^2\\mid -m\\le x\\le m,\\ -m\\le y\\le m\\}$，令 $q=q(m)$ 为不整除 $m$ 的最小素数。序列 $S(m)$ 由以下向量及其重数组成。\n\n- 向量 $(m,m)$ 出现 $q\\cdot(m-1)+m$ 次。\n- 向量 $(-m,m-1)$ 出现 $2m^2-mq$ 次。\n- 向量 $(m-q,-m)$ 出现 $2m^2-m$ 次。\n\n猜想断言，对每个这样的 $m$，$S(m)$ 是 $B_m$ 中长度最大的极小零和序列，且 $B_m$ 中每个长度最大的极小零和序列均可由 $S(m)$ 的所有项施以同一个正方形对称并重排各项得到。",
+          "title": "Girard 与 Plagne 关于整数方盒中最长极小零和序列唯一性的猜想",
+          "value": "给出二维整数方盒中所有最长极小零和序列的向量和重数，允许正方形对称与重排，从而确定 Davenport 常数猜想取等时的全部序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Girard",
+          "Alain Plagne"
+        ],
+        "locator": "Section Two, printed page three, the uniqueness clause of Conjecture One. The sequence is defined immediately before Theorem One.",
+        "path": "README.md",
+        "prior_credit": "Girard and Plagne constructed the displayed sequence and proved the classification for sequences with exactly three distinct vectors in Theorem One. They posed the classification for all maximum-length sequences in the same paper.",
+        "revision": "e23e8f69b1451e7ffd619cfa581bb9e216fec078",
+        "sha256": "ddabea519e5b17d590141c9bacb4974849ba994ea75e45867c0df7aada719bb8"
+      },
+      "state": "preparing",
+      "target_digest": "b6cc118a02505d0ef27da0ee82a2cac06d39d19d65abf6a188ffb5b21946f14f"
+    }
+  }
 }
