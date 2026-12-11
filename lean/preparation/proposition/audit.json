@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At radius two the least prime is three, so the definition includes the boundary case covered on page six.",
+      "clause": "integer-radius-and-least-prime",
+      "conclusion": "A single least prime is used throughout the candidate and classification obligations for the chosen radius.",
+      "definitions": "The prime set consists of natural primes which do not divide the radius, and the least element condition gives both membership and minimality.",
+      "dependencies": "The target uses the natural prime predicate, divisibility and least-element relation from the Mathlib import.",
+      "hypotheses": "The displayed bound on the integer radius allows exactly the same radii as the natural number variable under the lower bound.",
+      "nonvacuity": "A prime divisor of the successor of the radius cannot divide the radius, so the set is nonempty and the natural order supplies its least member.",
+      "quantifiers": "The target ranges over every natural radius at least two and chooses the least admissible prime for that radius.",
+      "scope_and_credit": "Girard and Plagne introduce the least nondividing prime across pages two and three and quantify the conjecture on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both edges in each coordinate are included, including the two coordinates of the corner in the displayed candidate.",
+      "clause": "closed-integer-square",
+      "conclusion": "A vector belongs to the square precisely when each coordinate is between the negative and positive radius inclusive.",
+      "definitions": "The paper defines the closed integer interval and forms its Cartesian square, which the four inequalities express exactly.",
+      "dependencies": "Only the integer pair type, natural-to-integer casts and integer inequalities are required by this definition.",
+      "hypotheses": "The natural radius is cast to an integer before negation and comparison with the two signed coordinates.",
+      "nonvacuity": "The origin and all four corners satisfy the inequalities for every radius in the conjecture.",
+      "quantifiers": "For every admissible radius the box membership predicate tests each pair of integer coordinates independently.",
+      "scope_and_credit": "The interval convention is on page one and the two-dimensional Cartesian square is the set used in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radius two the ordered vector and count pairs are five at the positive corner, two at minus two and one, and six at minus one and minus two.",
+      "clause": "specified-sequence-and-multiplicities",
+      "conclusion": "With the identity map the finite support function is the prescribed sequence up to order, and its total length is four times the squared radius minus the selected prime.",
+      "definitions": "Each singleton contributes the multiplicity printed before Theorem One, with the first, second and third terms paired with the corresponding signed vectors.",
+      "dependencies": "Integer casts govern the vector coordinates, while all three multiplicities use natural arithmetic and finite support singletons.",
+      "hypotheses": "For an admissible radius the least prime is at most its successor, so the exponentiated-radius expression for the second multiplicity stays positive in natural arithmetic.",
+      "nonvacuity": "The three counts are positive and the signed coordinate pairs are distinct for each admissible radius, giving a sequence with exactly three distinct vectors.",
+      "quantifiers": "The candidate uses the prime selected for the given radius and accepts a single map applied to each of its three vectors.",
+      "scope_and_credit": "Girard and Plagne give the three terms before Theorem One, verify minimality on pages four and five, and list the radius-two instance on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty count function and the entire sequence are excluded from the proper subsequence test, even when some vectors are repeated.",
+      "clause": "minimal-zero-sum-and-length",
+      "conclusion": "For any list with the given counts, choosing an index subset gives a smaller count function, and every such count function is realized by a selection of those indices.",
+      "definitions": "The total weights each vector by its multiplicity, and the length sums all multiplicities as in the indexed finite sequence definition.",
+      "dependencies": "The finite support sum, integer scalar multiplication of pairs and pointwise order on natural multiplicities express the indexed zero-sum definition.",
+      "hypotheses": "The whole sequence is nonempty, lies in the square and has vector sum zero before the condition on its proper subsequences is imposed.",
+      "nonvacuity": "The one-term sequence at the origin is admissible, so the nonempty convention preserves the extremal sequences even if empty lists are permitted by convention.",
+      "quantifiers": "Every vector in the support of the sequence is checked, and the minimality test ranges over every nonzero proper count subfunction.",
+      "scope_and_credit": "The paper defines length and minimal zero-sum sequences on page one and uses componentwise bounds on subsequence multiplicities on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radius-two exact result in the paper for three distinct vectors supports the candidate there and leaves the unrestricted comparison as a separate obligation.",
+      "clause": "unrestricted-maximum",
+      "conclusion": "The direction of the inequality says the tested sequence attains the longest length, allowing ties for the subsequent classification.",
+      "definitions": "Global extremality is membership in the admissible class together with a weak length upper bound for all members of that class.",
+      "dependencies": "The comparison uses the earlier minimality predicate and the natural sum of multiplicities as its length function.",
+      "hypotheses": "The competitors must be minimal zero-sum sequences in the same square, and their support size is unrestricted.",
+      "nonvacuity": "The paper gives a finite upper bound at each radius on page two, and the sequence with the origin as its only term gives at least one admissible length.",
+      "quantifiers": "For each radius and tested sequence the comparison is against every finite multiplicity function that is minimal zero-sum in the square.",
+      "scope_and_credit": "The unrestricted Davenport constant is defined on page one and used in Conjecture One on page three, where Theorem One has its own three-vector restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With all three choices false the map is the identity, and coordinate ties or zero coordinates are handled by the same signed permutation.",
+      "clause": "square-symmetries",
+      "conclusion": "Applying any of these symmetries to all terms preserves length, a zero total and the correspondence between nonempty proper subsequences.",
+      "definitions": "The two coordinate signs and the optional exchange describe exactly the eight signed coordinate permutations of the square.",
+      "dependencies": "The coordinate map uses Boolean branching and integer negation, and finite multiplicities account for the allowed reordering.",
+      "hypotheses": "The transformations have no additional constraints and are invertible maps preserving the symmetric bounds on integer coordinates.",
+      "nonvacuity": "The reflection and exchange generators on page six give the eight choices on the whole square, even when some individual vectors have smaller orbits.",
+      "quantifiers": "Three independent Boolean choices range over the simultaneous symmetry that acts on all terms of a sequence.",
+      "scope_and_credit": "Conjecture One permits square symmetries and reordering on page three, and the reflection and exchange generators are explicit on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint of the radius range is included, and a symmetry image of the candidate again satisfies the same extremality predicate because the symmetry is invertible.",
+      "clause": "attainment-and-uniqueness",
+      "conclusion": "The first conjunct asserts that the specified sequence attains the maximum. The final implication sends every sequence attaining it into the symmetry orbit of the candidate.",
+      "definitions": "The candidate at the identity must itself be extremal, and equality of count functions expresses equality of sequences up to reordering after one common symmetry.",
+      "dependencies": "The target combines the least prime, finite multiplicity, unrestricted maximum and square symmetry definitions locally inside one Mathlib proposition.",
+      "hypotheses": "The antecedent for the classification is global extremality in the full square and has no additional support restriction.",
+      "nonvacuity": "Attainment is asserted separately in the conjunction, so proving the universal implication alone by vacuity cannot establish the target.",
+      "quantifiers": "At every allowed radius the same least prime defines the candidate, and every globally extremal sequence has a witness among the three Boolean choices.",
+      "scope_and_credit": "This is Girard and Plagne’s additional classification clause on page three. Theorem One ends on page fourteen with the classification among sequences having three distinct vectors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b541a140fa6445f9c4b54facf98a00f584385361ae544c2fdcc69e3203740de",
+  "repository": "lean4human/L4H-20261211-201146-2B75-GirardPlagneTwoDimensionalDavenportExtremalUniqueness",
+  "reviewer_operation": "site-review-__E2EwfuctazNMJGNyeoQin9Pl6zwWtHvfg4eds3aVs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen clauses cover the integral radius and arithmetic parameter, the box, the complete three-vector construction, the global comparison class and length, and the classification modulo a uniform square symmetry and reordering. The target asserts both attainment by the prescribed sequence and containment of all global extremizers in its orbit. The separate numerical clause follows from the candidate length, and the three-support theorem on its own covers only a subcollection of the competitors.",
+  "source_digest": "ddabea519e5b17d590141c9bacb4974849ba994ea75e45867c0df7aada719bb8",
+  "target_id": "proposition"
+}

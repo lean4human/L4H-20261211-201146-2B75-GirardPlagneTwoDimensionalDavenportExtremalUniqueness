@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 2$ be an integer, let $B_m=\\{(x,y)\\in\\mathbb{Z}^2\\mid -m\\le x\\le m,\\ -m\\le y\\le m\\}$, and let $q=q(m)$ be the least prime that does not divide $m$.",
+      "id": "integer-radius-and-least-prime",
+      "lean_fragment": "  ∀ m : ℕ, 2 ≤ m →\n    ∃ q : ℕ, IsLeast {p : ℕ | Nat.Prime p ∧ ¬ (p ∣ m)} q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $B_m=\\{(x,y)\\in\\mathbb{Z}^2\\mid -m\\le x\\le m,\\ -m\\le y\\le m\\}$",
+      "id": "closed-integer-square",
+      "lean_fragment": "  let inBox (m : ℕ) (v : ℤ × ℤ) : Prop :=\n    -(m : ℤ) ≤ v.1 ∧ v.1 ≤ (m : ℤ) ∧\n    -(m : ℤ) ≤ v.2 ∧ v.2 ≤ (m : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $S(m)$ by its terms and multiplicities.\n\n- $q\\cdot(m-1)+m$ copies of $(m,m)$.\n- $2m^2-mq$ copies of $(-m,m-1)$.\n- $2m^2-m$ copies of $(m-q,-m)$.",
+      "id": "specified-sequence-and-multiplicities",
+      "lean_fragment": "  let candidate (m q : ℕ) (transform : ℤ × ℤ → ℤ × ℤ) : (ℤ × ℤ) →₀ ℕ :=\n    let r : ℤ := (m : ℤ)\n    let p : ℤ := (q : ℤ)\n    Finsupp.single (transform (r, r)) (q * (m - 1) + m) +\n      Finsupp.single (transform (-r, r - 1)) (2 * m ^ 2 - m * q) +\n      Finsupp.single (transform (r - p, -r)) (2 * m ^ 2 - m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonempty finite sequence $v_1,\\ldots,v_\\ell$ is minimal zero-sum if $\\sum_{i=1}^{\\ell} v_i=0$ and $\\sum_{i\\in I}v_i\\ne 0$ for every nonempty proper subset $I\\subsetneq\\{1,\\ldots,\\ell\\}$. Its length $\\ell$ counts repetitions.",
+      "id": "minimal-zero-sum-and-length",
+      "lean_fragment": "  let length (f : (ℤ × ℤ) →₀ ℕ) : ℕ :=\n    f.sum fun _ n => n\n  let total (f : (ℤ × ℤ) →₀ ℕ) : ℤ × ℤ :=\n    f.sum fun v n => (n : ℤ) • v\n  let isMinimalInBox (m : ℕ) (f : (ℤ × ℤ) →₀ ℕ) : Prop :=\n    (∀ v ∈ f.support, inBox m v) ∧ f ≠ 0 ∧ total f = 0 ∧\n      ∀ g : (ℤ × ℤ) →₀ ℕ, g ≤ f → g ≠ 0 → g ≠ f → total g ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maximum length is taken over all minimal zero-sum sequences in the box, of any support size.",
+      "id": "unrestricted-maximum",
+      "lean_fragment": "  let isExtremal (m : ℕ) (f : (ℤ × ℤ) →₀ ℕ) : Prop :=\n    isMinimalInBox m f ∧\n      ∀ g : (ℤ × ℤ) →₀ ℕ, isMinimalInBox m g → length g ≤ length f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The eight square symmetries act by independent changes of sign of the two coordinates, optionally followed by interchanging the coordinates.",
+      "id": "square-symmetries",
+      "lean_fragment": "  let squareSymmetry (flipFirst flipSecond exchange : Bool) (v : ℤ × ℤ) : ℤ × ℤ :=\n    let x := if flipFirst then -v.1 else v.1\n    let y := if flipSecond then -v.2 else v.2\n    if exchange then (y, x) else (x, y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $m$, the conjecture asserts that $S(m)$ is a minimal zero-sum sequence of maximum length in $B_m$, and every minimal zero-sum sequence of maximum length in $B_m$ is obtained from $S(m)$ by applying the same square symmetry to all terms and reordering the terms.",
+      "id": "attainment-and-uniqueness",
+      "lean_fragment": "  ∀ m : ℕ, 2 ≤ m →\n    ∃ q : ℕ, IsLeast {p : ℕ | Nat.Prime p ∧ ¬ (p ∣ m)} q ∧\n      isExtremal m (candidate m q id) ∧\n      ∀ f : (ℤ × ℤ) →₀ ℕ, isExtremal m f →\n        ∃ flipFirst flipSecond exchange : Bool,\n          f = candidate m q (squareSymmetry flipFirst flipSecond exchange)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e23e8f69b1451e7ffd619cfa581bb9e216fec078",
+  "reading": {
+    "en": {
+      "contribution": "The proposition requires the specified three-vector sequence to attain the unrestricted maximum at each integer radius of at least two. It requires every other sequence attaining the maximum to be obtained by one square symmetry and reordering.",
+      "credit": "Benjamin Girard and Alain Plagne proposed the unrestricted classification in Conjecture One. In the same paper they constructed the specified sequence, proved the unrestricted lower bound and classified the extremal sequences among those with exactly three distinct vectors.",
+      "motivation": "Determining the Davenport constant gives the longest possible length of a minimal zero-sum sequence in the square. The uniqueness clause asks for the structure of every sequence attaining that length.",
+      "statement": "Let $m\\ge 2$ be an integer, let $B_m=\\{(x,y)\\in\\mathbb{Z}^2\\mid -m\\le x\\le m,\\ -m\\le y\\le m\\}$, and let $q=q(m)$ be the least prime that does not divide $m$. Define $S(m)$ by its terms and multiplicities.\n\n- $q\\cdot(m-1)+m$ copies of $(m,m)$.\n- $2m^2-mq$ copies of $(-m,m-1)$.\n- $2m^2-m$ copies of $(m-q,-m)$.\n\nFor every such $m$, the conjecture asserts that $S(m)$ is a minimal zero-sum sequence of maximum length in $B_m$, and every minimal zero-sum sequence of maximum length in $B_m$ is obtained from $S(m)$ by applying the same square symmetry to all terms and reordering the terms.",
+      "title": "Girard and Plagne’s uniqueness conjecture for longest minimal zero-sum sequences in integer squares"
+    },
+    "zh": {
+      "contribution": "正式命题要求对每个至少为二的整数半径，原文指定的含三个不同向量的序列在支撑大小任意的情形下达到最大长度，并要求每个达到该长度的序列都由同一个正方形对称变换及重排得到。",
+      "credit": "Benjamin Girard 与 Alain Plagne 在猜想一提出无支撑限制的分类。他们在同一论文构造了指定序列，证明了无支撑限制的下界，并完成了恰有三个不同向量的序列的取等分类。",
+      "motivation": "Davenport 常数给出整数方盒内极小零和序列的最大长度。唯一性子句进一步询问每个达到该长度的序列具有怎样的结构。",
+      "statement": "设 $m\\ge 2$ 为整数，记 $B_m=\\{(x,y)\\in\\mathbb{Z}^2\\mid -m\\le x\\le m,\\ -m\\le y\\le m\\}$，令 $q=q(m)$ 为不整除 $m$ 的最小素数。序列 $S(m)$ 由以下向量及其重数组成。\n\n- 向量 $(m,m)$ 出现 $q\\cdot(m-1)+m$ 次。\n- 向量 $(-m,m-1)$ 出现 $2m^2-mq$ 次。\n- 向量 $(m-q,-m)$ 出现 $2m^2-m$ 次。\n\n猜想断言，对每个这样的 $m$，$S(m)$ 是 $B_m$ 中长度最大的极小零和序列，且 $B_m$ 中每个长度最大的极小零和序列均可由 $S(m)$ 的所有项施以同一个正方形对称并重排各项得到。",
+      "title": "Girard 与 Plagne 关于整数方盒中最长极小零和序列唯一性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-201146-2B75-GirardPlagneTwoDimensionalDavenportExtremalUniqueness",
+  "review_scope": {
+    "boundary_cases": "At radius two the least nondividing prime is three and the three counts are five, two and six in order. The closed bounds include the endpoints, and zero and whole count functions are excluded from the proper subsequence test.",
+    "correspondence": {
+      "conclusion": "The explicit sequence is itself globally extremal and each globally extremal sequence agrees with its image under a single signed coordinate permutation after reordering.",
+      "correspondence": "Every indexed subsequence gives a pointwise smaller multiplicity function and every pointwise smaller function can be selected from the indices. Equality of functions identifies the resulting unordered sequences, and the three Boolean choices give the square symmetry group.",
+      "definitions": "The box is the Cartesian square of the closed integer interval. A sequence is represented by a finite multiplicity function, length is the sum of counts and the vector sum weights each vector by its count.",
+      "hypotheses": "The radius is at least two. The chosen prime is the least prime failing to divide the radius. Extremal sequences are compared among all minimal zero-sum sequences in the box.",
+      "reviewer": "site-review-__E2EwfuctazNMJGNyeoQin9Pl6zwWtHvfg4eds3aVs",
+      "scope": "The classification is the latter clause of Conjecture One. It implies the preceding numerical equality by the length of the candidate. Theorem One and Corollary Two establish the restricted classification and unrestricted lower bound respectively.",
+      "source_statement": "Section Two on printed page three states the uniqueness clause of Conjecture One for each integer radius of at least two. The paragraph before Theorem One supplies the candidate and begins on page two."
+    },
+    "dependencies": "The target imports Mathlib and defines its predicates locally. The paper defines minimal zero-sum sequences on page one, specifies the candidate on pages two and three, and describes the eight symmetries on page six.",
+    "domains": "The integral radius with the lower bound is represented by a natural number, the vectors are signed integer pairs and the multiplicities are natural numbers with finite support.",
+    "nonvacuity": "A divisor prime of the successor of the radius supplies a nondividing prime. The origin gives a one-term minimal zero-sum sequence and the paper bounds the attainable lengths. The target affirmatively requires the specified sequence to attain the maximum.",
+    "preparer": "site-publication-e23e8f69b1451e7ffd619cfa581bb9e216fec078",
+    "reviewer": "site-review-__E2EwfuctazNMJGNyeoQin9Pl6zwWtHvfg4eds3aVs",
+    "source_sha256": "ddabea519e5b17d590141c9bacb4974849ba994ea75e45867c0df7aada719bb8",
+    "target_digest": "b6cc118a02505d0ef27da0ee82a2cac06d39d19d65abf6a188ffb5b21946f14f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Girard",
+      "Alain Plagne"
+    ],
+    "locator": "Section Two, printed page three, the uniqueness clause of Conjecture One. The sequence is defined immediately before Theorem One.",
+    "path": "README.md",
+    "prior_credit": "Girard and Plagne constructed the displayed sequence and proved the classification for sequences with exactly three distinct vectors in Theorem One. They posed the classification for all maximum-length sequences in the same paper.",
+    "revision": "e23e8f69b1451e7ffd619cfa581bb9e216fec078",
+    "sha256": "ddabea519e5b17d590141c9bacb4974849ba994ea75e45867c0df7aada719bb8"
+  },
+  "source_digest": "ddabea519e5b17d590141c9bacb4974849ba994ea75e45867c0df7aada719bb8",
+  "sources": {
+    "README.md": {
+      "sha256": "ddabea519e5b17d590141c9bacb4974849ba994ea75e45867c0df7aada719bb8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let inBox (m : ℕ) (v : ℤ × ℤ) : Prop :=\n    -(m : ℤ) ≤ v.1 ∧ v.1 ≤ (m : ℤ) ∧\n    -(m : ℤ) ≤ v.2 ∧ v.2 ≤ (m : ℤ)\n  let length (f : (ℤ × ℤ) →₀ ℕ) : ℕ :=\n    f.sum fun _ n => n\n  let total (f : (ℤ × ℤ) →₀ ℕ) : ℤ × ℤ :=\n    f.sum fun v n => (n : ℤ) • v\n  let isMinimalInBox (m : ℕ) (f : (ℤ × ℤ) →₀ ℕ) : Prop :=\n    (∀ v ∈ f.support, inBox m v) ∧ f ≠ 0 ∧ total f = 0 ∧\n      ∀ g : (ℤ × ℤ) →₀ ℕ, g ≤ f → g ≠ 0 → g ≠ f → total g ≠ 0\n  let isExtremal (m : ℕ) (f : (ℤ × ℤ) →₀ ℕ) : Prop :=\n    isMinimalInBox m f ∧\n      ∀ g : (ℤ × ℤ) →₀ ℕ, isMinimalInBox m g → length g ≤ length f\n  let squareSymmetry (flipFirst flipSecond exchange : Bool) (v : ℤ × ℤ) : ℤ × ℤ :=\n    let x := if flipFirst then -v.1 else v.1\n    let y := if flipSecond then -v.2 else v.2\n    if exchange then (y, x) else (x, y)\n  let candidate (m q : ℕ) (transform : ℤ × ℤ → ℤ × ℤ) : (ℤ × ℤ) →₀ ℕ :=\n    let r : ℤ := (m : ℤ)\n    let p : ℤ := (q : ℤ)\n    Finsupp.single (transform (r, r)) (q * (m - 1) + m) +\n      Finsupp.single (transform (-r, r - 1)) (2 * m ^ 2 - m * q) +\n      Finsupp.single (transform (r - p, -r)) (2 * m ^ 2 - m)\n  ∀ m : ℕ, 2 ≤ m →\n    ∃ q : ℕ, IsLeast {p : ℕ | Nat.Prime p ∧ ¬ (p ∣ m)} q ∧\n      isExtremal m (candidate m q id) ∧\n      ∀ f : (ℤ × ℤ) →₀ ℕ, isExtremal m f →\n        ∃ flipFirst flipSecond exchange : Bool,\n          f = candidate m q (squareSymmetry flipFirst flipSecond exchange)\n",
+    "state": "preparing",
+    "target_digest": "b6cc118a02505d0ef27da0ee82a2cac06d39d19d65abf6a188ffb5b21946f14f"
+  },
+  "target_id": "proposition"
+}
