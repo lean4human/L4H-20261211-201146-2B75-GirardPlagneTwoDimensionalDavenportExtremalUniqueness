@@ -24,6 +24,30 @@
           "value": "给出二维整数方盒中所有最长极小零和序列的向量和重数，允许正方形对称与重排，从而确定 Davenport 常数猜想取等时的全部序列。"
         }
       },
+      "review": {
+        "boundary_cases": "At radius two the least nondividing prime is three and the three counts are five, two and six in order. The closed bounds include the endpoints, and zero and whole count functions are excluded from the proper subsequence test.",
+        "correspondence": {
+          "conclusion": "The explicit sequence is itself globally extremal and each globally extremal sequence agrees with its image under a single signed coordinate permutation after reordering.",
+          "correspondence": "Every indexed subsequence gives a pointwise smaller multiplicity function and every pointwise smaller function can be selected from the indices. Equality of functions identifies the resulting unordered sequences, and the three Boolean choices give the square symmetry group.",
+          "definitions": "The box is the Cartesian square of the closed integer interval. A sequence is represented by a finite multiplicity function, length is the sum of counts and the vector sum weights each vector by its count.",
+          "hypotheses": "The radius is at least two. The chosen prime is the least prime failing to divide the radius. Extremal sequences are compared among all minimal zero-sum sequences in the box.",
+          "reviewer": "site-review-__E2EwfuctazNMJGNyeoQin9Pl6zwWtHvfg4eds3aVs",
+          "scope": "The classification is the latter clause of Conjecture One. It implies the preceding numerical equality by the length of the candidate. Theorem One and Corollary Two establish the restricted classification and unrestricted lower bound respectively.",
+          "source_statement": "Section Two on printed page three states the uniqueness clause of Conjecture One for each integer radius of at least two. The paragraph before Theorem One supplies the candidate and begins on page two."
+        },
+        "dependencies": "The target imports Mathlib and defines its predicates locally. The paper defines minimal zero-sum sequences on page one, specifies the candidate on pages two and three, and describes the eight symmetries on page six.",
+        "domains": "The integral radius with the lower bound is represented by a natural number, the vectors are signed integer pairs and the multiplicities are natural numbers with finite support.",
+        "evidence": {
+          "audit_sha256": "e144c55fce291c57e32a252c18141ecf2783cc9352c143da4d32d7513db504d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b541a140fa6445f9c4b54facf98a00f584385361ae544c2fdcc69e3203740de"
+        },
+        "nonvacuity": "A divisor prime of the successor of the radius supplies a nondividing prime. The origin gives a one-term minimal zero-sum sequence and the paper bounds the attainable lengths. The target affirmatively requires the specified sequence to attain the maximum.",
+        "preparer": "site-publication-e23e8f69b1451e7ffd619cfa581bb9e216fec078",
+        "reviewer": "site-review-__E2EwfuctazNMJGNyeoQin9Pl6zwWtHvfg4eds3aVs",
+        "source_sha256": "ddabea519e5b17d590141c9bacb4974849ba994ea75e45867c0df7aada719bb8",
+        "target_digest": "b6cc118a02505d0ef27da0ee82a2cac06d39d19d65abf6a188ffb5b21946f14f"
+      },
       "source": {
         "authors": [
           "Benjamin Girard",
@@ -35,7 +59,7 @@
         "revision": "e23e8f69b1451e7ffd619cfa581bb9e216fec078",
         "sha256": "ddabea519e5b17d590141c9bacb4974849ba994ea75e45867c0df7aada719bb8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b6cc118a02505d0ef27da0ee82a2cac06d39d19d65abf6a188ffb5b21946f14f"
     }
   }
